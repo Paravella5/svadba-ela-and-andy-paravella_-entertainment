@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение на свадьбу Эльвины и Андрея</title>
+    <meta name="description" content="Приглашение на свадьбу Эльвины и Андрея. 27 июня 2026 года.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #faf5ff, #f3eaff);
+            color: #4a3c6d;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(106, 68, 165, 0.15);
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-container {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            margin: 0 auto 25px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background: #f4edff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8a63d2;
+            font-style: italic;
+        }
+        
+        .couple-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 2px;
+            background: #8a63d2;
+            margin: 20px auto;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #6b39bd;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: #5e40a3;
+            margin: 20px 0;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .names {
+            font-size: 2.2rem;
+            color: #6b39bd;
+            margin: 15px 0;
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        .details {
+            background: #f4edff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background: #8a63d2;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #7450b5;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(138, 99, 210, 0.3);
+        }
+        
+        .admin-btn {
+            background: #5e40a3;
+            color: white;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+        
+        .admin-btn:hover {
+            background: #4c3384;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .close:hover {
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .submit-btn {
+            background: #8a63d2;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: #7450b5;
+        }
+        
+        .admin-panel {
+            display: none;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #8a63d2;
+            width: 100%;
+        }
+        
+        .guest-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+            text-align: left;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .guest-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .guest-item:last-child {
+            border-bottom: none;
+        }
+        
+        .guest-count {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 15px 0;
+            color: #5e40a3;
+        }
+        
+        .decoration {
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.05;
+            z-index: -1;
+            color: #6b39bd;
+        }
+        
+        .top-left {
+            top: 20px;
+            left: 20px;
+        }
+        
+        .bottom-right {
+            bottom: 20px;
+            right: 20px;
+            transform: rotate(180deg);
+        }
+        
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .names {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .photo-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decoration top-left">♥</div>
+        <div class="decoration bottom-right">♥</div>
+        
+        <div class="photo-container">
+            <!-- ЗАМЕНИТЕ ЭТУ ССЫЛКУ НА ВАШЕ ИЗОБРАЖЕНИЕ -->
+            <img src="photo_2025-02-21_23-30-14.jpg" alt="Эльвина и Андрей" class="couple-photo">
+            <!--
+                Чтобы добавить свое фото:
+                1. Замените ссылку выше на прямую ссылку к вашему изображению
+                2. Или сохраните изображение в ту же папку и укажите имя файла, например:
+                <img src="ваше_фото.jpg" alt="Эльвина и Андрей" class="couple-photo">
+            -->
+        </div>
+        
+        <div class="header">
+            <h1>Мы женимся!</h1>
+            <p>Дорогие друзья и родные, мы будем рады видеть вас на нашем торжестве</p>
+        </div>
+        
+        <div class="names">
+            Эльвина & Андрей
+        </div>
+        
+        <div class="details">
+            <p>Суббота, 27 июня 2026 года</p>
+        </div>
+        
+        <p>Пожалуйста, подтвердите ваше присутствие до 10 июня</p>
+        
+        <div class="buttons">
+            <button class="btn btn-primary" onclick="openModal('alone')">Приду один</button>
+            <button class="btn btn-primary" onclick="openModal('couple')">Приду с парой</button>
+        </div>
+        
+        <button class="btn admin-btn" onclick="toggleAdmin()">Панель организатора</button>
+        
+        <div class="admin-panel" id="adminPanel">
+            <h2>Список гостей</h2>
+            <div class="guest-list" id="guestList">
+                <!-- Список гостей будет здесь -->
+            </div>
+            <div class="guest-count" id="guestCount">
+                Общее количество гостей: 0
+            </div>
+            <button class="btn admin-btn" onclick="exportGuests()">Экспорт списка гостей</button>
+        </div>
+    </div>
+    
+    <!-- Модальное окно для ввода данных -->
+    <div class="modal" id="guestModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Введите ваши данные</h2>
+            <div class="form-group">
+                <label for="guestName">Ваше имя:</label>
+                <input type="text" id="guestName" placeholder="Введите ваше имя">
+            </div>
+            <div class="form-group" id="partnerGroup" style="display: none;">
+                <label for="partnerName">Имя вашего партнера:</label>
+                <input type="text" id="partnerName" placeholder="Введите имя партнера">
+            </div>
+            <button class="submit-btn" onclick="submitResponse()">Подтвердить</button>
+        </div>
+    </div>
+
+    <script>
+        let responseType = '';
+        
+        // Функция открытия модального окна
+        function openModal(type) {
+            responseType = type;
+            document.getElementById('guestModal').style.display = 'flex';
+            
+            if (type === 'couple') {
+                document.getElementById('modalTitle').textContent = 'Введите ваши данные';
+                document.getElementById('partnerGroup').style.display = 'block';
+            } else {
+                document.getElementById('modalTitle').textContent = 'Введите ваше имя';
+                document.getElementById('partnerGroup').style.display = 'none';
+            }
+        }
+        
+        // Функция закрытия модального окна
+        function closeModal() {
+            document.getElementById('guestModal').style.display = 'none';
+            document.getElementById('guestName').value = '';
+            document.getElementById('partnerName').value = '';
+        }
+        
+        // Функция отправки ответа
+        function submitResponse() {
+            const name = document.getElementById('guestName').value.trim();
+            const partnerName = document.getElementById('partnerName').value.trim();
+            
+            if (!name) {
+                alert('Пожалуйста, введите ваше имя');
+                return;
+            }
+            
+            if (responseType === 'couple' && !partnerName) {
+                alert('Пожалуйста, введите имя вашего партнера');
+                return;
+            }
+            
+            // Сохраняем ответ в localStorage
+            saveResponse(name, partnerName);
+            
+            // Закрываем модальное окно
+            closeModal();
+            
+            // Показываем благодарность
+            alert('Спасибо за ваш ответ! Мы будем ждать вас на нашей свадьбе!');
+        }
+        
+        // Функция сохранения ответа
+        function saveResponse(name, partnerName) {
+            // Получаем текущие ответы из localStorage
+            let responses = JSON.parse(localStorage.getItem('weddingResponses') || '[]');
+            
+            // Добавляем новый ответ
+            responses.push({
+                name: name,
+                partnerName: responseType === 'couple' ? partnerName : null,
+                type: responseType,
+                date: new Date().toLocaleString()
+            });
+            
+            // Сохраняем обновленные ответы
+            localStorage.setItem('weddingResponses', JSON.stringify(responses));
+        }
+        
+        // Функция переключения панели администратора
+        function toggleAdmin() {
+            const adminPanel = document.getElementById('adminPanel');
+            if (adminPanel.style.display === 'block') {
+                adminPanel.style.display = 'none';
+            } else {
+                adminPanel.style.display = 'block';
+                showGuestList();
+            }
+        }
+        
+        // Функция показа списка гостей
+        function showGuestList() {
+            const guestList = document.getElementById('guestList');
+            const guestCount = document.getElementById('guestCount');
+            
+            // Получаем ответы из localStorage
+            const responses = JSON.parse(localStorage.getItem('weddingResponses') || '[]');
+            
+            // Очищаем содержимое списка
+            guestList.innerHTML = '';
+            
+            // Считаем общее количество гостей
+            let total = 0;
+            
+            // Добавляем каждого гостя в список
+            responses.forEach((response, index) => {
+                const guestItem = document.createElement('div');
+                guestItem.className = 'guest-item';
+                
+                if (response.type === 'alone') {
+                    guestItem.innerHTML = `<div>${index + 1}. ${response.name}</div><div>1 человек</div>`;
+                    total += 1;
+                } else {
+                    guestItem.innerHTML = `<div>${index + 1}. ${response.name} с ${response.partnerName}</div><div>2 человека</div>`;
+                    total += 2;
+                }
+                
+                guestList.appendChild(guestItem);
+            });
+            
+            // Обновляем общее количество гостей
+            guestCount.textContent = `Общее количество гостей: ${total}`;
+            
+            // Если гостей нет, показываем сообщение
+            if (responses.length === 0) {
+                guestList.innerHTML = '<div class="guest-item">Пока нет ответивших гостей</div>';
+            }
+        }
+        
+        // Функция экспорта списка гостей
+        function exportGuests() {
+            const responses = JSON.parse(localStorage.getItem('weddingResponses') || '[]');
+            if (responses.length === 0) {
+                alert('Нет данных для экспорта');
+                return;
+            }
+            
+            let csv = 'Имя,Партнер,Тип,Дата ответа\n';
+            responses.forEach(response => {
+                csv += `"${response.name}","${response.partnerName || ''}","${response.type === 'alone' ? 'Один' : 'Пара'}","${response.date}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'список_гостей_свадьбы.csv');
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            const modal = document.getElementById('guestModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
