@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение на свадьбу Эльвины и Андрея</title>
+    <meta name="description" content="Приглашение на свадьбу Эльвины и Андрея. 27 июня 2026 года.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="photo-container">
+        <img src="photo_2025-02-21_23-30-14.jpg" alt="Эльвина и Андрей" class="couple-photo">
+    </div>
+    <div class="header">
+        <h1>Мы женимся!</h1>
+        <p>Дорогие друзья и родные, мы будем рады видеть вас на нашем торжестве</p>
+    </div>
+    <div class="names">
+        Андрей & Эльвина
+    </div>
+    <div class="details">
+        <p>Суббота, 27 июня 2026 года</p>
+    </div>
+    <p>Пожалуйста, подтвердите ваше присутствие до 10 июня</p>
+    <div class="buttons">
+        <button class="btn btn-primary" onclick="openModal('alone')">Приду один</button>
+        <button class="btn btn-primary" onclick="openModal('couple')">Приду с парой</button>
+        <button class="btn btn-secondary" onclick="openModal('not_coming')">К сожалению, не смогу прийти</button>
+    </div>
+    <button class="btn admin-btn" onclick="showGuestList()">Показать список гостей</button>
+</div>
+<!-- Модальное окно -->
+<div class="modal" id="guestModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">×</span>
+        <h2 id="modalTitle">Введите ваши данные</h2>
+        <div class="form-group">
+            <label for="guestName">Ваше имя:</label>
+            <input type="text" id="guestName" placeholder="Введите ваше имя">
+        </div>
+        <div class="form-group" id="partnerGroup" style="display: none;">
+            <label for="partnerName">Имя вашего партнера:</label>
+            <input type="text" id="partnerName" placeholder="Введите имя партнера">
+        </div>
+        <div class="form-group" id="notComingMessage" style="display: none;">
+            <label for="notComingText">Ваше сообщение (необязательно):</label>
+            <textarea id="notComingText" placeholder="Можете оставить сообщение или пожелание"></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitResponse()">Подтвердить</button>
+    </div>
+</div>
+<script>
+    let responseType = '';
+
+    // Открыть модальное окно
+    function openModal(type) {
+        responseType = type;
+        document.getElementById('guestModal').style.display = 'flex';
+
+        if (type === 'couple') {
+            document.getElementById('modalTitle').textContent = 'Введите ваши данные';
+            document.getElementById('partnerGroup').style.display = 'block';
+            document.getElementById('notComingMessage').style.display = 'none';
+        } else if (type === 'alone') {
+            document.getElementById('modalTitle').textContent = 'Введите ваше имя';
+            document.getElementById('partnerGroup').style.display = 'none';
+            document.getElementById('notComingMessage').style.display = 'none';
+        } else if (type === 'not_coming') {
+            document.getElementById('modalTitle').textContent = 'Сообщите, что не сможете прийти';
+            document.getElementById('partnerGroup').style.display = 'none';
+            document.getElementById('notComingMessage').style.display = 'block';
+        }
+    }
+
+    // Закрыть модальное окно
+    function closeModal() {
+        document.getElementById('guestModal').style.display = 'none';
+        document.getElementById('guestName').value = '';
+        document.getElementById('partnerName').value = '';
+        document.getElementById('notComingText').value = '';
+    }
+
+    // Отправка ответа на сервер
+    async function submitResponse() {
+        const name = document.getElementById('guestName').value.trim();
+        const partnerName = document.getElementById('partnerName').value.trim();
+        const notComingMessage = document.getElementById('notComingText').value.trim();
+
+        if (!name) {
+            alert('Пожалуйста, введите ваше имя');
+            return;
+        }
+
+        try {
+            const response = await fetch('/add-guest', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    partnerName: partnerName,
+                    isComing: responseType !== 'not_coming'
+                })
+            });
+            
+            if (response.ok) {
+                alert('Спасибо за ваш ответ! Ваши данные сохранены.');
+                closeModal();
+            } else {
+                alert('Ошибка при сохранении данных.');
+            }
+            
+        } catch (error) {
+            console.error('Ошибка:', error);
+            alert('Ошибка при сохранении данных. Проверьте, запущен ли сервер.');
+        }
+    }
+
+    // Загрузка списка гостей с сервера
+    async function showGuestList() {
+        try {
+            const response = await fetch('/list-guests');
+            const guests = await response.json();
+
+            let guestList = 'Список гостей:\n\n';
+            
+            if (guests.length === 0) {
+                guestList += 'Пока нет ответов';
+            } else {
+                guests.forEach(guest => {
+                    guestList += `• ${guest.name} - `;
+                    
+                    if (guest.is_coming === 1) {
+                        guestList += 'Придёт';
+                        if (guest.partner_name) {
+                            guestList += ` с партнёром: ${guest.partner_name}`;
+                        }
+                    } else {
+                        guestList += 'Не придёт';
+                    }
+                    
+                    guestList += '\n';
+                });
+            }
+            
+            alert(guestList);
+
+        } catch (error) {
+            console.error('Ошибка:', error);
+            alert('Ошибка при загрузке списка гостей. Проверьте, запущен ли сервер.');
+        }
+    }
+
+    // Закрытие модального окна при клике вне его
+    window.onclick = event => {
+        const modal = document.getElementById('guestModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    };
+</script>
+</body>
+</html>
